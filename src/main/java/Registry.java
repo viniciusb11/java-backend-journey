@@ -1,5 +1,4 @@
-import java.util.HashMap;
-import java.util.Map;
+import java.util.*;
 
 public class Registry {
     private final Map<String, Player> players = new HashMap<>();
@@ -29,5 +28,11 @@ public class Registry {
 
     public int count() {
         return players.size();
+    }
+
+    public List<Player> rankByScore() {
+        List<Player> playerRank = new ArrayList<>(players.values());
+        playerRank.sort(Comparator.comparingInt(Player::getScore).reversed().thenComparing(Comparator.comparingInt(Player::getLevel).reversed()));
+        return playerRank;
     }
 }
